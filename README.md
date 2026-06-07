@@ -10,11 +10,13 @@ Manual `/compact` at task boundaries is the right move — but nobody remembers 
 
 ## Commands
 
+The plugin is named `st` so the commands stay short to type.
+
 | Command | What it does |
 |---|---|
-| `/stint:start <name>` | Opens a stint: drops a `🏁 STINT START` marker into history and keeps a `📍 stint:` footer on every reply, so you always know what you're in |
-| `/stint:status` | Quick glance: which stint is active, what's happened so far |
-| `/stint:end` | Reviews everything since the start marker (done / decisions / dead ends / open items), lets you pick what to retain via a native multi-select, then hands you a ready-made `/compact 保留：...` command — or routes you to `/clear` if you're switching to unrelated work |
+| `/st:start <name>` | Opens a stint: drops a `🏁 STINT START` marker into history and keeps a `📍 stint:` footer on every reply, so you always know what you're in |
+| `/st:status` | Quick glance: which stint is active, what's happened so far |
+| `/st:end` | Reviews everything since the start marker (done / decisions / dead ends / open items), lets you pick what to retain via a native multi-select, then hands you a ready-made `/compact 保留：...` command — or routes you to `/clear` if you're switching to unrelated work |
 
 The model never runs `/compact` or `/clear` itself — it can't. It makes the decision informed and the command one keystroke away.
 
@@ -22,7 +24,7 @@ The model never runs `/compact` or `/clear` itself — it can't. It makes the de
 
 ```
 /plugin marketplace add moonsphere/stint
-/plugin install stint@stint
+/plugin install st@stint
 ```
 
 ## How it works
@@ -31,7 +33,7 @@ No hooks, no scripts, no transcript parsing. The start marker is just a line in 
 
 ## 中文简介
 
-给 Claude Code 的工作单元仪式：`/stint:start 工作名` 开工打标记，每轮回复尾部提醒你当前在哪个工作里；`/stint:end` 收工时模型回扫这段历史，列出做了什么/关键决策/死胡同/未完事项，多选框选要保留的内容，生成现成的 `/compact 保留：...` 命令——或者切换无关工作时引导你 `/clear`。无 hook 无脚本，纯 prompt 协议。
+给 Claude Code 的工作单元仪式：`/st:start 工作名` 开工打标记，每轮回复尾部提醒你当前在哪个工作里；`/st:end` 收工时模型回扫这段历史，列出做了什么/关键决策/死胡同/未完事项，多选框选要保留的内容，生成现成的 `/compact 保留：...` 命令——或者切换无关工作时引导你 `/clear`。无 hook 无脚本，纯 prompt 协议。
 
 ## License
 

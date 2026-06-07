@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "stint",
+      "name": "st",
       "source": "./",
       "description": "Work-unit rituals for Claude Code: open a stint, stay oriented, and get a guided pit stop (compact) when it ends"
     }

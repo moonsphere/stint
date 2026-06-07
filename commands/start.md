@@ -3,13 +3,13 @@ description: Start a new stint (work unit) — drops a marker in history and kee
 argument-hint: <stint name>
 ---
 
-# /stint:start — open a work unit
+# /st:start — open a work unit
 
 The user is starting a named unit of work (a "stint"). Stint name: $ARGUMENTS
 
 ## Steps
 
-1. **Check for an unclosed stint.** Scan the conversation history for the most recent `🏁 STINT START` marker. If one exists with no matching `🏁 STINT END` after it, tell the user the previous stint is still open and recommend running `/stint:end` first. Do not silently abandon it — ask whether to close it now or carry on. Nesting is not supported: one stint at a time.
+1. **Check for an unclosed stint.** Scan the conversation history for the most recent `🏁 STINT START` marker. If one exists with no matching `🏁 STINT END` after it, tell the user the previous stint is still open and recommend running `/st:end` first. Do not silently abandon it — ask whether to close it now or carry on. Nesting is not supported: one stint at a time.
 
 2. **If no name was given** in $ARGUMENTS, ask the user for a short name (a few words).
 
@@ -23,7 +23,7 @@ The user is starting a named unit of work (a "stint"). Stint name: $ARGUMENTS
 
    📍 stint: <name> | <one-phrase current activity>
 
-   This footer is the user's persistent reminder of which stint is active. Do not drop it as the session grows — it stays until `/stint:end`.
+   This footer is the user's persistent reminder of which stint is active. Do not drop it as the session grows — it stays until `/st:end`.
 
 ## Rules
 

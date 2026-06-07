@@ -2,7 +2,7 @@
 description: Close the current stint — review what was done, choose what to keep, get a ready-made /compact command
 ---
 
-# /stint:end — close the work unit
+# /st:end — close the work unit
 
 The user is closing the current stint.
 
