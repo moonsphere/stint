@@ -27,6 +27,21 @@ The model never runs `/compact` or `/clear` itself — it can't. It makes the de
 /plugin install st@stint
 ```
 
+## Clipboard support (optional)
+
+At `/st:end`, the model also tries to put the explicit `/compact 保留：...` command on your clipboard. That needs a clipboard tool on the machine where Claude Code runs:
+
+| Environment | Install | Tool used |
+|---|---|---|
+| Linux Wayland (GNOME / KDE) | `sudo apt install wl-clipboard` | `wl-copy` |
+| Linux X11 | `sudo apt install xclip` (or `xsel`) | `xclip` |
+| macOS | nothing — built in | `pbcopy` |
+
+Caveats:
+
+- **Over SSH**, machine-side clipboard tools set the *remote* machine's clipboard — not the one in front of you. OSC52-capable terminals can bridge that gap, but the plugin doesn't attempt it; the directive-in-history path needs no clipboard at all.
+- **No tool installed?** Nothing breaks. Bare `/compact` works regardless — the clipboard is a bonus, not a dependency.
+
 ## How it works
 
 No hooks, no scripts, no transcript parsing. The start marker is just a line in conversation history; at `/stint:end` the model reads its own context back to the marker and summarizes. Pure prompt-layer protocol — uninstalling removes everything.

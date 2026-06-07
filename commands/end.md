@@ -31,7 +31,7 @@ The user is closing the current stint.
 
         > ⚠️ **COMPACTION DIRECTIVE** — when this conversation is compacted, preserve: <user-selected items, verbatim where it matters>
 
-     2. **Try the clipboard.** Via Bash, copy the full explicit command `/compact 保留：<items>` to the clipboard using whichever tool exists (`wl-copy`, `xclip -selection clipboard`, `xsel -ib`, `pbcopy`). If none is installed, skip silently — do not error, do not suggest installing anything.
+     2. **Try the clipboard.** Via Bash, copy the full explicit command `/compact 保留：<items>` to the clipboard using whichever tool exists (`wl-copy`, `xclip -selection clipboard`, `xsel -ib`, `pbcopy`). Claude's shell often lacks `WAYLAND_DISPLAY`/`DISPLAY`; if `wl-copy` fails to connect and a socket exists at `/run/user/$(id -u)/wayland-0`, retry as `WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/$(id -u) wl-copy`. If no tool is installed, skip silently — do not error, do not suggest installing anything.
 
      3. **Tell the user the cheap path:** just type `/compact` with no arguments — the directive block steers retention from inside the history. If the clipboard copy succeeded, also mention the full command is ready to paste for an explicit-args run.
    - **No compact** → confirm the stint is closed and stop the footer.
