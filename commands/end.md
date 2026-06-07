@@ -25,11 +25,15 @@ The user is closing the current stint.
    🏁 STINT END: <name>
 
 5. **Act on the choice:**
-   - **Compact path** → output a ready-to-copy command on its own line:
+   - **Compact path** → three moves, in order:
 
-     `/compact 保留：<user-selected items, comma-separated, concise>`
+     1. **Plant the directive in history.** End your reply with a clearly addressed block — the compaction summarizer reads the whole conversation and this message is the most recent thing it sees:
 
-     Tell the user to run it now.
+        > ⚠️ **COMPACTION DIRECTIVE** — when this conversation is compacted, preserve: <user-selected items, verbatim where it matters>
+
+     2. **Try the clipboard.** Via Bash, copy the full explicit command `/compact 保留：<items>` to the clipboard using whichever tool exists (`wl-copy`, `xclip -selection clipboard`, `xsel -ib`, `pbcopy`). If none is installed, skip silently — do not error, do not suggest installing anything.
+
+     3. **Tell the user the cheap path:** just type `/compact` with no arguments — the directive block steers retention from inside the history. If the clipboard copy succeeded, also mention the full command is ready to paste for an explicit-args run.
    - **No compact** → confirm the stint is closed and stop the footer.
    - **Clear path** → suggest the user run `/clear`. Remind them anything worth keeping across a clear must be written to a file first, and offer to write a summary file before they clear.
 

@@ -1,7 +1,7 @@
 {
   "name": "st",
   "description": "Work-unit rituals for Claude Code: open a stint, stay oriented, and get a guided pit stop (compact) when it ends",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "moonsphere"
   }
